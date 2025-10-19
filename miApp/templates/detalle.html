@@ -1,0 +1,51 @@
+{% extends 'pagina_principal.html' %}
+
+{% block content %}
+<div class="producto-detalle">
+    <div class="detalle-container">
+        <div class="detalle-imagen">
+            <img src="{{ producto.imagen }}" alt="{{ producto.nombre }}">
+            {% if producto.en_oferta %}
+            <div class="oferta-tag-detalle">🔥 EN OFERTA</div>
+            {% endif %}
+        </div>
+        
+        <div class="detalle-info">
+            <h1>{{ producto.nombre }}</h1>
+            <div class="artista-badge">{{ producto.get_artista_display }}</div>
+            
+            <div class="precio-container-detalle">
+                {% if producto.en_oferta and producto.precio_original %}
+                <div class="precio-original-detalle">${{ producto.precio_original_formateado }} CLP</div>
+                <div class="precio-actual-detalle">${{ producto.precio_formateado }} CLP</div>
+                <div class="descuento-badge-detalle">-{{ producto.calcular_descuento }}%</div>
+                {% else %}
+                <div class="precio-normal-detalle">${{ producto.precio_formateado }} CLP</div>
+                {% endif %}
+            </div>
+            
+            <div class="stock-info">
+                <span class="stock-label">Stock disponible:</span>
+                <span class="stock-cantidad">{{ producto.stock }} unidades</span>
+            </div>
+            
+            <div class="descripcion">
+                <h3>Descripción</h3>
+                <p>{{ producto.descripcion }}</p>
+            </div>
+            
+            {% if producto.fecha_lanzamiento %}
+            <div class="fecha-lanzamiento">
+                <strong>Fecha de lanzamiento:</strong> {{ producto.fecha_lanzamiento }}
+            </div>
+            {% endif %}
+            
+            <div class="categoria-info">
+                <strong>Categoría:</strong> {{ producto.categoria.nombre }}
+            </div>
+            
+            <button class="btn-comprar">🛒 Añadir al Carrito</button>
+        </div>
+    </div>
+</div>
+{% endblock %}

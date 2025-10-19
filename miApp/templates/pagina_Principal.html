@@ -1,0 +1,30 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K-Pop Store</title>
+    <link rel="stylesheet" href="{% static 'styles.css' %}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="{% url 'index' %}" class="logo">🎵 K-Pop Store</a>
+            <div class="nav-links">
+                <a href="{% url 'index' %}">Inicio</a>
+                {% for categoria in categorias %}
+                <a href="{% url 'categoria' categoria.id %}">{{ categoria.nombre }}</a>
+                {% endfor %}
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="main-content">
+            {% block content %}
+            {% endblock %}
+        </div>
+    </div>
+</body>
+</html>
